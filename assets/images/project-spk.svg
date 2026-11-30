@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#192027"/>
+      <stop offset="100%" stop-color="#0f1419"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <rect x="80" y="70" width="1040" height="540" rx="16" fill="#171c22" stroke="#28313b"/>
+  <rect x="80" y="70" width="1040" height="56" rx="16" fill="#212831"/>
+  <rect x="110" y="140" width="220" height="16" rx="4" fill="#3a4552"/>
+  <rect x="110" y="190" width="980" height="44" rx="6" fill="#1f262e"/>
+  <rect x="110" y="246" width="980" height="44" rx="6" fill="#1b2128"/>
+  <rect x="110" y="302" width="980" height="44" rx="6" fill="#1f262e"/>
+  <rect x="110" y="358" width="980" height="44" rx="6" fill="#1b2128"/>
+  <rect x="110" y="414" width="980" height="44" rx="6" fill="#1f262e"/>
+  <rect x="130" y="204" width="180" height="16" rx="3" fill="#556170"/>
+  <rect x="360" y="204" width="120" height="16" rx="3" fill="#556170"/>
+  <rect x="540" y="204" width="120" height="16" rx="3" fill="#556170"/>
+  <rect x="720" y="204" width="120" height="16" rx="3" fill="#556170"/>
+  <rect x="900" y="204" width="140" height="16" rx="3" fill="#E24B26"/>
+  <rect x="110" y="500" width="300" height="80" rx="10" fill="#212831"/>
+  <rect x="430" y="500" width="300" height="80" rx="10" fill="#212831"/>
+  <rect x="750" y="500" width="340" height="80" rx="10" fill="#1f2a24"/>
+  <text x="80" y="700" font-family="Space Grotesk, Arial, sans-serif" font-size="34" font-weight="700" fill="#e7e3dc">SPK Pemilihan Laptop</text>
+</svg>

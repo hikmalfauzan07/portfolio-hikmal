@@ -1,0 +1,54 @@
+@font-face {
+  font-family: 'ByteBounce';
+  src: url('../assets/fonts/ByteBounce.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --p-bg: #ffffff;
+  --p-surface: #ffffff;
+  --p-ink: #111111;
+  --p-muted: #2b2b2b;
+  --p-accent: #7550e8;
+  --p-accent-ink: #111111;
+  --p-action: #b9f34a;
+  --p-action-ink: #111111;
+  --p-inv-bg: #111111;
+  --p-inv-surface: #1b1b1b;
+  --p-inv-ink: #ffffff;
+  --p-inv-muted: #d8d2c3;
+  --p-inv-accent: #b9f34a;
+  --p-inv-accent-ink: #111111;
+  --p-inv-action: #f66f98;
+  --p-inv-action-ink: #111111;
+  --p-inv-line: #ffffff;
+  --nb-lime: #b9f34a;
+  --nb-light-yellow: #fff2a8;
+  --nb-pink: #f66f98;
+  --nb-purple: #7550e8;
+  --nb-black: #111111;
+  --nb-offwhite: #ffffff;
+  --nb-border-color: #111111;
+  --nb-shadow-color: #111111;
+  --font-display: 'ByteBounce', 'VT323', ui-monospace, monospace;
+  --font-text: 'ByteBounce', 'VT323', ui-monospace, monospace;
+  --font-mono: 'ByteBounce', 'VT323', ui-monospace, monospace;
+  --font-sans: var(--font-text);
+  --font-body: var(--font-text);
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --nav-bg: #ffffff;
+  --navbar-height: 72px;
+  --overlay: rgba(17, 17, 17, 0.72);
+  --shadow: 6px 6px 0 var(--nb-shadow-color);
+  --bg-rgb: 255, 255, 255;
+  --surface-rgb: 255, 255, 255;
+  --r-btn: 0px;
+  --r-sm: 0px;
+  --r-md: 0px;
+  --r-lg: 0px;
+  --r-xl: 0px;
+}
+

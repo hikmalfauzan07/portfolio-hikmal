@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hikmal Fauzan Ardiansyah: Web & UI Portfolio</title>
+    <meta name="description" content="Portfolio of web development and interface design work by Hikmal Fauzan Ardiansyah, featuring selected projects and design process." />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Hikmal Fauzan Ardiansyah: Web & UI Portfolio" />
+    <meta property="og:description" content="Web development and interface design projects by Hikmal Fauzan Ardiansyah." />
+    <meta property="og:image" content="assets/images/project-portfolio.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="site-kind" content="other" />
+    <meta name="page-type" content="service" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='700' text-anchor='middle' fill='%23B9F34A'%3EH%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- ByteBounce: https://www.1001fonts.com/bytebounce-font.html (Free for personal use) -->
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <link rel="stylesheet" href="/assets/moments/word-highlight/moment.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <link rel="modulepreload" href="/assets/moments/moments.js" />
+    <link rel="modulepreload" href="/assets/moments/lib.js" />
+    <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
+  </head>
+  <body>
+    <div class="site-frame">
+    <header class="nav">
+      <div class="wrap nav__bar">
+        <a class="skip-link" href="#top">Skip to content</a>
+        <a class="nav__logo" href="#top" aria-label="Hikmal Dev home">
+          <span class="nav__logo-icon" aria-hidden="true">&lt;/&gt;</span>
+          <span class="nav__logo-text">HIKMAL DEV</span>
+        </a>
+        <nav class="nav__links" aria-label="Main navigation">
+          <div class="nav__item"><a class="nav__link" href="#top">Home</a></div>
+
+          <div class="nav__item"><a class="nav__link" href="#project">Project</a></div>
+          <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
+        </nav>
+        <div class="nav__actions">
+          <a class="btn btn--primary nav__cta" href="#contact">Start a Project</a>
+        </div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero hero--split" data-enter aria-labelledby="hero-title">
+        <div class="hero__panel hero__panel--left">
+          <div class="hero__left-inner">
+            <p class="hero__kicker">Hi, I'm Hikmal</p>
+            <h1 id="hero-title">Informatics student and Web Developer</h1>
+            <p class="hero__lead">I design and build high-performing web interfaces that bridge bold aesthetics with clean, maintainable code.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#project">View Projects<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8" /><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
+              <a class="btn btn--secondary" href="#contact">Contact Me</a>
+            </div>
+            <div class="hero__connect">
+              <h2 class="hero__connect-title">CONNECT WITH ME</h2>
+              <ul class="hero__socials" aria-label="Social links">
+                <li><a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img class="ic ic-20 ic-ink" src="assets/icons/github.svg" alt="" /></a></li>
+                <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img class="ic ic-20 ic-ink" src="assets/icons/linkedin.svg" alt="" /></a></li>
+                <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img class="ic ic-20 ic-ink" src="assets/icons/instagram.svg" alt="" /></a></li>
+                <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img class="ic ic-20 ic-ink" src="assets/icons/facebook.svg" alt="" /></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="hero__panel hero__panel--right">
+          <div class="hero__visual">
+            <div class="hero__accent-card" aria-hidden="true"></div>
+            <figure class="hero__photo-card">
+              <img src="assets/images/profile.jpeg" alt="Portrait of Hikmal Fauzan Ardiansyah" width="420" height="520" fetchpriority="high" />
+            </figure>
+            <div class="hero__code-card" aria-label="Developer code snippet">
+<pre class="hero__code"><code><span class="code-k">const</span> <span class="code-v">developer</span> = {
+  <span class="code-p">name</span>: <span class="code-s">"Hikmal Fauzan"</span>,
+  <span class="code-p">role</span>: <span class="code-s">"Web Developer"</span>,
+  <span class="code-p">focus</span>: <span class="code-s">"UI Design"</span>,
+  <span class="code-p">mindset</span>: <span class="code-s">"Building digital experiences"</span>
+};</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="skills-divider" id="skills" aria-labelledby="skills-title">
+        <div class="skills-strip" aria-labelledby="skills-title">
+          <div class="skills-strip__label">
+            <h2 id="skills-title" class="skills-strip__title">SKILLS <span class="skills-strip__arrow" aria-hidden="true">→</span></h2>
+          </div>
+          <div class="skills-strip__track" aria-label="Technologies I use">
+            <div class="skills-strip__item"><img class="skills-strip__icon" src="assets/icons/html.svg" alt="" width="32" height="32" loading="lazy" /><span class="skills-strip__name">HTML</span></div>
+            <div class="skills-strip__item"><img class="skills-strip__icon" src="assets/icons/css.svg" alt="" width="32" height="32" loading="lazy" /><span class="skills-strip__name">CSS</span></div>
+            <div class="skills-strip__item"><img class="skills-strip__icon" src="assets/icons/javascript.svg" alt="" width="32" height="32" loading="lazy" /><span class="skills-strip__name">JavaScript</span></div>
+            <div class="skills-strip__item"><img class="skills-strip__icon" src="assets/icons/bootstrap.svg" alt="" width="32" height="32" loading="lazy" /><span class="skills-strip__name">Bootstrap</span></div>
+            <div class="skills-strip__item"><img class="skills-strip__icon" src="assets/icons/figma.svg" alt="" width="32" height="32" loading="lazy" /><span class="skills-strip__name">Figma</span></div>
+            <div class="skills-strip__item"><img class="skills-strip__icon" src="assets/icons/git.svg" alt="" width="32" height="32" loading="lazy" /><span class="skills-strip__name">Git</span></div>
+            <div class="skills-strip__item"><img class="skills-strip__icon" src="assets/icons/vitejs.svg" alt="" width="32" height="32" loading="lazy" /><span class="skills-strip__name">Vite</span></div>
+            <div class="skills-strip__item"><img class="skills-strip__icon" src="assets/icons/github.svg" alt="" width="32" height="32" loading="lazy" /><span class="skills-strip__name">GitHub</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="project" aria-labelledby="project-title">
+        <div class="wrap">
+          <div class="section-head project-head">
+            <h2 id="project-title">Projects I’ve built.</h2>
+            <div class="project-nav" aria-label="Project carousel controls">
+              <button class="project-nav__btn" type="button" id="project-prev" aria-label="Previous project">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>
+              </button>
+              <button class="project-nav__btn" type="button" id="project-next" aria-label="Next project">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="project-carousel" aria-roledescription="carousel" aria-label="Selected projects">
+            <div class="project-carousel__viewport">
+              <div class="project-carousel__track" id="projects-grid"></div>
+            </div>
+            <div class="project-carousel__dots" id="project-dots" aria-label="Project slides"></div>
+          </div>
+          <noscript>
+            <div class="grid project-grid">
+              <article class="card nb-project span-6"><div class="panel panel--inset"><img src="assets/images/project-portfolio.svg" alt="Portfolio website interface illustration" /></div><h3>Portfolio Website</h3><p>A one-page portfolio with an editorial grid.</p><button class="card__link" type="button" disabled>View Details</button></article>
+              <article class="card nb-project span-6"><div class="panel panel--inset"><img src="assets/images/project-spk.svg" alt="Laptop comparison website interface illustration" /></div><h3>Laptop Comparison Website</h3><p>Laptop comparison based on measurable criteria.</p><button class="card__link" type="button" disabled>View Details</button></article>
+              <article class="card nb-project span-4"><div class="panel panel--inset"><img src="assets/images/project-cafe.svg" alt="Cafe management website interface illustration" /></div><h3>Cafe Management Website</h3><p>A prototype for menus, orders, and business summaries.</p><button class="card__link" type="button" disabled>View Details</button></article>
+              <article class="card nb-project span-4"><div class="panel panel--inset"><img src="assets/images/project-finance.svg" alt="Personal finance website interface illustration" /></div><h3>Personal Finance Website</h3><p>Tracking personal income and expenses.</p><button class="card__link" type="button" disabled>View Details</button></article>
+              <article class="card nb-project span-4"><div class="panel panel--inset"><img src="assets/images/project-siakad.svg" alt="Academic website interface illustration" /></div><h3>Academic Website</h3><p>Student, class, and schedule data in one flow.</p><button class="card__link" type="button" disabled>View Details</button></article>
+            </div>
+          </noscript>
+        </div>
+      </section>
+
+      <section class="section contact-split" id="contact" aria-labelledby="contact-title">
+        <div class="contact-split__panel contact-split__panel--left">
+          <div class="contact-split__inner contact-split__inner--center">
+            <h2 id="contact-title" class="contact-title">LET'S COLLAB</h2>
+            <p class="contact-description">Have a web project idea or need a clear UI? Send a message and I’ll reply by email.</p>
+            <a class="contact-email" href="mailto:zan7siu@gmail.com?subject=Portfolio%20project%20inquiry">zan7siu@gmail.com</a>
+            <ul class="social-list contact-socials" aria-label="Social links">
+              <li><a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img class="ic ic-20 ic-ink" src="assets/icons/github.svg" alt="" /></a></li>
+              <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img class="ic ic-20 ic-ink" src="assets/icons/linkedin.svg" alt="" /></a></li>
+              <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img class="ic ic-20 ic-ink" src="assets/icons/instagram.svg" alt="" /></a></li>
+              <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img class="ic ic-20 ic-ink" src="assets/icons/facebook.svg" alt="" /></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="contact-split__panel contact-split__panel--right">
+          <div class="contact-split__inner contact-split__inner--center">
+            <form id="contact-form" class="form contact-form" action="mailto:zan7siu@gmail.com?subject=Portfolio%20project%20inquiry" method="post" enctype="text/plain" data-endpoint="" data-fix="{n} fields need to be fixed." novalidate>
+              <div class="contact-name-row">
+                <div class="field contact-field"><label for="first-name">First name</label>
+                  <input id="first-name" name="first_name" type="text" autocomplete="given-name" required aria-describedby="first-name-err" />
+                  <p class="field__error" id="first-name-err" hidden>Enter your first name.</p>
+                </div>
+                <div class="field contact-field"><label for="last-name">Last name</label>
+                  <input id="last-name" name="last_name" type="text" autocomplete="family-name" required aria-describedby="last-name-err" />
+                  <p class="field__error" id="last-name-err" hidden>Enter your last name.</p>
+                </div>
+              </div>
+              <div class="field contact-field"><label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err" />
+                <p class="field__error" id="email-err" hidden>Enter a valid email address.</p>
+              </div>
+              <div class="field contact-field"><label for="message">Message</label>
+                <textarea id="message" name="message" rows="4" required aria-describedby="message-err"></textarea>
+                <p class="field__error" id="message-err" hidden>Enter your message.</p>
+              </div>
+              <button class="btn btn--primary contact-submit" type="submit">Send Message</button>
+              <p class="form__status" role="status" data-form-status></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer closing" aria-label="Site footer">
+      <div class="footer__bar">
+        <a class="footer__logo" href="#top" aria-label="Hikmal Dev home">
+          <span class="nav__logo-icon" aria-hidden="true">&lt;/&gt;</span>
+          <span class="nav__logo-text">HIKMAL DEV</span>
+        </a>
+        <p class="footer__copy">© 2026 Hikmal Fauzan, All right reserved.</p>
+        <div class="footer__socials" aria-label="Social links">
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img class="ic ic-20 ic-ink" src="assets/icons/github.svg" alt="" /></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img class="ic ic-20 ic-ink" src="assets/icons/instagram.svg" alt="" /></a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img class="ic ic-20 ic-ink" src="assets/icons/facebook.svg" alt="" /></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img class="ic ic-20 ic-ink" src="assets/icons/linkedin.svg" alt="" /></a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top"><i data-lucide="arrow-up-right" class="icon"></i></button>
+    <div class="window-overlay" data-window-overlay hidden></div>
+    <div id="project-modals"></div>
+
+    <script type="module" src="/assets/system.js"></script>
+    <script type="module" src="/assets/motion/motion.js"></script>
+    <script type="module" src="/assets/layout/layout.js"></script>
+    <script type="module" src="js/main.js"></script>
+    </div>
+  </body>
+</html>
