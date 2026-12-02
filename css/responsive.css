@@ -31,7 +31,17 @@
   .contact-name-row { grid-template-columns: 1fr; }
   #project { padding-top: 64px; }
   .skills-strip__track { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .skills-ticker__group { animation: none; }
   .skills-strip__item { flex: 0 0 112px; min-width: 112px; }
+  .nb-sticker { width: 52px; height: 52px; opacity: 0.85; filter: drop-shadow(3px 3px 0 var(--nb-shadow-color)); }
+  .nb-sticker--star { top: 16px; right: 4%; width: 56px; height: 56px; }
+  .nb-sticker--smiley { left: 0; width: 52px; height: 52px; margin-top: -26px; }
+  .nb-stickers--paper .nb-sticker { width: 48px; height: 48px; }
+  .nb-sticker--warning { width: 48px; height: 48px; margin-top: -24px; }
+  .nb-sticker--paper-star { top: auto; bottom: 24px; right: 43px; left: auto; width: 64px; height: 64px; }
+  .nb-sticker--bolt { display: none; }
+  .nb-sticker--bubble { top: 20px; right: 20px; left: auto; width: 52px; height: 52px; }
+  .nb-sticker--collab { top: auto; bottom: 20px; left: 20px; right: auto; width: 48px; height: 48px; margin-top: 0; }
 }
 
 @media (max-width: 639px) {
@@ -54,8 +64,25 @@
   .contact-split__inner { padding: 28px 20px; }
   .contact-form { padding: 0; }
   .project-slide__body { padding: 20px; }
+  .project-rating { gap: 4px; }
+  .star { font-size: 20px; -webkit-text-stroke-width: 1.2px; filter: drop-shadow(1.5px 1.5px 0 var(--nb-black)); }
   .project-nav__btn { width: 48px; height: 48px; }
   .project-slide__card .nb-project__media img { min-height: 220px; }
+  .project-stickers--portfolio .nb-sticker--p-burger { top: auto; right: 22px; bottom: 48px; width: 32px; height: 32px; }
+  .project-stickers--portfolio .nb-sticker--p-star { bottom: 4px; right: 34px; width: 28px; height: 28px; }
+  .project-stickers--manajemen-cafe .nb-sticker--p-coffee { top: auto; right: 30px; bottom: 48px; width: 32px; height: 32px; }
+  .project-stickers--manajemen-cafe .nb-sticker--p-bolt { bottom: 4px; right: 18px; width: 28px; height: 28px; }
+  .project-stickers--spk-laptop .nb-sticker--p-pin { top: auto; right: 18px; bottom: 48px; width: 32px; height: 32px; }
+  .project-stickers--spk-laptop .nb-sticker--p-sun { bottom: 4px; right: 28px; width: 28px; height: 28px; }
+  .project-stickers--manajemen-keuangan .nb-sticker--p-coin { top: auto; right: 26px; bottom: 48px; width: 32px; height: 32px; }
+  .project-stickers--manajemen-keuangan .nb-sticker--p-chart { bottom: 4px; right: 20px; width: 28px; height: 28px; }
+  .project-stickers--siakad .nb-sticker--p-cap { top: auto; right: 24px; bottom: 48px; width: 32px; height: 32px; }
+  .project-stickers--siakad .nb-sticker--p-book { bottom: 4px; right: 34px; width: 28px; height: 28px; }
+  .project-stickers--portfolio .nb-sticker--p-spark { left: 196px; bottom: 12px; width: 32px; height: 32px; }
+  .project-stickers--manajemen-cafe .nb-sticker--p-bean { left: 194px; bottom: 10px; width: 34px; height: 34px; }
+  .project-stickers--spk-laptop .nb-sticker--p-camera { left: 198px; bottom: 14px; width: 32px; height: 32px; }
+  .project-stickers--manajemen-keuangan .nb-sticker--p-wallet { left: 196px; bottom: 12px; width: 34px; height: 34px; }
+  .project-stickers--siakad .nb-sticker--p-pencil { left: 194px; bottom: 10px; width: 32px; height: 32px; }
   #project { padding-top: 56px; }
   .skills-strip { flex-direction: column; min-height: 0; width: 100%; }
   .skills-strip__label { width: 100%; flex-basis: auto; border-right: 0; border-bottom: 2px solid var(--nb-border-color); padding: 18px 20px; }
@@ -76,6 +103,16 @@
   .back-to-top { right: 16px; bottom: 16px; width: 48px; height: 48px; }
   .ui-window-modal { width: calc(100% - 24px); max-height: 88vh; }
   .ui-window-body { padding: 16px; }
+  .nb-sticker { width: 40px; height: 40px; opacity: 0.7; }
+  .nb-sticker--star { top: 12px; right: 12px; width: 44px; height: 44px; }
+  .nb-sticker--smiley { width: 44px; height: 44px; margin-top: -22px; left: -4px; }
+  .nb-stickers--paper .nb-sticker { width: 40px; height: 40px; opacity: 0.8; }
+  .nb-sticker--warning { width: 40px; height: 40px; margin-top: -20px; }
+  .nb-sticker--paper-star { top: 28px; bottom: auto; right: 39px; left: auto; width: 56px; height: 56px; }
+  .nb-sticker--bubble { top: 14px; right: 14px; left: auto; width: 42px; height: 42px; }
+  .nb-sticker--collab { bottom: 14px; left: 14px; width: 40px; height: 40px; }
+  html:not([data-motion="off"]) .hero__panel--left,
+  html:not([data-motion="off"]) .contact-split__panel--left { animation-duration: 24s; }
 }
 
 @media (max-width: 389px) {

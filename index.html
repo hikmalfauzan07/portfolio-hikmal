@@ -33,6 +33,7 @@
     <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
   </head>
   <body>
+    <div class="nb-scroll-progress" aria-hidden="true"><span class="nb-scroll-progress__bar"></span></div>
     <div class="site-frame">
     <header class="nav">
       <div class="wrap nav__bar">
@@ -58,10 +59,17 @@
 
     <main id="top">
       <section class="hero hero--split" data-enter aria-labelledby="hero-title">
+        <div class="nb-stickers" aria-hidden="true">
+          <svg class="nb-sticker nb-sticker--star" viewBox="0 0 64 64" fill="none"><path d="M32 4l7.6 17.4L58 29l-18.4 7.6L32 54l-7.6-17.4L6 29l18.4-7.6L32 4z" fill="var(--nb-lime)" stroke="var(--nb-black)" stroke-width="4"/></svg>
+          <svg class="nb-sticker nb-sticker--bolt" viewBox="0 0 64 64" fill="none"><path d="M36 2 14 36h16l-2 26 22-34H34l2-26z" fill="var(--nb-purple)" stroke="var(--nb-black)" stroke-width="4" stroke-linejoin="miter"/></svg>
+        </div>
         <div class="hero__panel hero__panel--left">
+          <div class="nb-stickers nb-stickers--paper" aria-hidden="true">
+            <svg class="nb-sticker nb-sticker--paper-star" viewBox="0 0 64 64" fill="none"><path d="M32 4l7.6 17.4L58 29l-18.4 7.6L32 54l-7.6-17.4L6 29l18.4-7.6L32 4z" fill="var(--nb-pink)" stroke="var(--nb-black)" stroke-width="4" stroke-linejoin="miter"/></svg>
+          </div>
           <div class="hero__left-inner">
             <p class="hero__kicker">Hi, I'm Hikmal</p>
-            <h1 id="hero-title">Informatics student and Web Developer</h1>
+            <h1 id="hero-title"><span class="hero__title-mark">Informatics<svg class="nb-sticker nb-sticker--warning" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 5 60 56H4L32 5z" fill="var(--nb-light-yellow)" stroke="var(--nb-black)" stroke-width="4" stroke-linejoin="miter"/><path d="M32 22v18" stroke="var(--nb-black)" stroke-width="6" stroke-linecap="square"/><circle cx="32" cy="47" r="3.5" fill="var(--nb-black)"/></svg></span> student and Web Developer</h1>
             <p class="hero__lead">I design and build high-performing web interfaces that bridge bold aesthetics with clean, maintainable code.</p>
             <div class="btn-row">
               <a class="btn btn--primary" href="#project">View Projects<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8" /><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" /></svg></a>
@@ -81,8 +89,9 @@
         <div class="hero__panel hero__panel--right">
           <div class="hero__visual">
             <div class="hero__accent-card" aria-hidden="true"></div>
+            <svg class="nb-sticker nb-sticker--smiley" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="var(--nb-light-yellow)" stroke="var(--nb-black)" stroke-width="4"/><circle cx="23" cy="25" r="3.5" fill="var(--nb-black)"/><circle cx="41" cy="25" r="3.5" fill="var(--nb-black)"/><path d="M20 39c3 6 8 9 12 9s9-3 12-9" stroke="var(--nb-black)" stroke-width="4" stroke-linecap="square"/></svg>
             <figure class="hero__photo-card">
-              <img src="assets/images/profile.jpeg" alt="Portrait of Hikmal Fauzan Ardiansyah" width="420" height="520" fetchpriority="high" />
+              <img src="assets/images/profile_hikmal.jpg" alt="Portrait of Hikmal Fauzan Ardiansyah" width="420" height="520" fetchpriority="high" />
             </figure>
             <div class="hero__code-card" aria-label="Developer code snippet">
 <pre class="hero__code"><code><span class="code-k">const</span> <span class="code-v">developer</span> = {
@@ -98,7 +107,7 @@
 
       <section class="skills-divider" id="skills" aria-labelledby="skills-title">
         <div class="skills-strip" aria-labelledby="skills-title">
-          <div class="skills-strip__label">
+          <div class="skills-strip__label nb-reveal">
             <h2 id="skills-title" class="skills-strip__title">SKILLS <span class="skills-strip__arrow" aria-hidden="true">→</span></h2>
           </div>
           <div class="skills-strip__track" aria-label="Technologies I use">
@@ -116,7 +125,7 @@
 
       <section class="section" id="project" aria-labelledby="project-title">
         <div class="wrap">
-          <div class="section-head project-head">
+          <div class="section-head project-head nb-reveal">
             <h2 id="project-title">Projects I’ve built.</h2>
             <div class="project-nav" aria-label="Project carousel controls">
               <button class="project-nav__btn" type="button" id="project-prev" aria-label="Previous project">
@@ -127,7 +136,7 @@
               </button>
             </div>
           </div>
-          <div class="project-carousel" aria-roledescription="carousel" aria-label="Selected projects">
+          <div class="project-carousel nb-reveal" aria-roledescription="carousel" aria-label="Selected projects">
             <div class="project-carousel__viewport">
               <div class="project-carousel__track" id="projects-grid"></div>
             </div>
@@ -146,7 +155,11 @@
       </section>
 
       <section class="section contact-split" id="contact" aria-labelledby="contact-title">
-        <div class="contact-split__panel contact-split__panel--left">
+        <div class="contact-split__panel contact-split__panel--left nb-reveal">
+          <div class="nb-stickers nb-stickers--contact" aria-hidden="true">
+            <svg class="nb-sticker nb-sticker--bubble" viewBox="0 0 64 64" fill="none"><path d="M8 8h48v30H30l-10 10V38H8V8z" fill="var(--nb-offwhite)" stroke="var(--nb-black)" stroke-width="4"/><circle cx="22" cy="23" r="3" fill="var(--nb-black)"/><circle cx="32" cy="23" r="3" fill="var(--nb-black)"/><circle cx="42" cy="23" r="3" fill="var(--nb-black)"/></svg>
+            <svg class="nb-sticker nb-sticker--phone nb-sticker--collab" viewBox="0 0 64 64" fill="none"><path d="M18 6c-3 0-5 2-5 5 0 18 16 34 34 34 3 0 5-2 5-5v-8c0-2-1-4-3-5l-8-4c-2-1-4 0-5 2l-2 4c-5-3-9-7-12-12l4-2c2-1 3-3 2-5l-4-8c-1-2-3-3-5-3H18z" fill="var(--nb-light-yellow)" stroke="var(--nb-black)" stroke-width="4" stroke-linejoin="miter"/></svg>
+          </div>
           <div class="contact-split__inner contact-split__inner--center">
             <h2 id="contact-title" class="contact-title">LET'S COLLAB</h2>
             <p class="contact-description">Have a web project idea or need a clear UI? Send a message and I’ll reply by email.</p>
@@ -159,7 +172,7 @@
             </ul>
           </div>
         </div>
-        <div class="contact-split__panel contact-split__panel--right">
+        <div class="contact-split__panel contact-split__panel--right nb-reveal">
           <div class="contact-split__inner contact-split__inner--center">
             <form id="contact-form" class="form contact-form" action="mailto:zan7siu@gmail.com?subject=Portfolio%20project%20inquiry" method="post" enctype="text/plain" data-endpoint="" data-fix="{n} fields need to be fixed." novalidate>
               <div class="contact-name-row">

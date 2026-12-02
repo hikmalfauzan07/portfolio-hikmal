@@ -259,17 +259,22 @@ main > section.section > .wrap.grid {
     background-color 0.15s ease;
 }
 .nav__link:hover {
+  background: var(--nb-light-yellow);
   color: var(--p-ink);
   text-decoration: none;
-  border-bottom-color: var(--nb-border-color);
 }
-.nav__link.is-current,
 .nav__link:focus-visible {
+  background: var(--nb-light-yellow);
+  color: var(--p-ink);
+  text-decoration: none;
+}
+.nav__link.is-current {
   background: transparent;
   color: var(--p-ink);
   border-bottom-color: var(--nb-border-color);
   text-decoration: none;
 }
+.nav__link::before { display: none; }
 .nav__actions {
   display: flex;
   align-items: stretch;
@@ -401,6 +406,7 @@ main > section.section > .wrap.grid {
   min-height: 100%;
 }
 .hero__panel--left {
+  position: relative;
   padding: clamp(40px, 5vw, 64px);
   display: flex;
   align-items: center;
@@ -414,6 +420,8 @@ main > section.section > .wrap.grid {
   border-right: var(--nb-border);
 }
 .hero__left-inner {
+  position: relative;
+  z-index: 2;
   width: min(100%, 560px);
 }
 .hero__kicker {
@@ -435,6 +443,7 @@ main > section.section > .wrap.grid {
   text-transform: uppercase;
   text-wrap: balance;
 }
+.hero__title-mark { position: relative; display: inline-block; white-space: nowrap; }
 .hero__role {
   display: block;
   margin-top: 16px;
@@ -759,6 +768,7 @@ html[data-theme="dark"] main > section.hero.hero--split {
   height: 100%;
 }
 .project-slide__body {
+  position: relative;
   padding: clamp(24px, 3vw, 40px);
   display: flex;
   flex-direction: column;
@@ -886,6 +896,19 @@ html[data-theme="dark"] main > section.hero.hero--split {
   box-shadow: 3px 3px 0 var(--nb-shadow-color);
   background: var(--nb-offwhite);
   color: var(--nb-black);
+}
+.project-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+}
+.star {
+  display: inline-block;
+  font: 700 26px/1 'Segoe UI Symbol', 'Apple Symbols', sans-serif;
+  color: var(--nb-light-yellow);
+  -webkit-text-stroke: 1.4px var(--nb-black);
+  filter: drop-shadow(2px 2px 0 var(--nb-black));
 }
 .nb-project__btn {
   margin-top: 4px;
@@ -1260,4 +1283,215 @@ html:not([data-motion="off"]) .nb-card--dark .btn--secondary:hover,
 html:not([data-motion="off"]) .nb-card--dark .nb-project__btn:hover {
   background: var(--nb-pink);
   color: var(--nb-black);
+}
+
+@keyframes nb-shadow-snap {
+  0% { box-shadow: 4px 4px 0 var(--nb-shadow-color); }
+  55% { box-shadow: 10px 10px 0 var(--nb-shadow-color); }
+  100% { box-shadow: 8px 8px 0 var(--nb-shadow-color); }
+}
+
+@keyframes nb-dot-snap {
+  0% { box-shadow: 2px 2px 0 var(--nb-shadow-color); }
+  55% { box-shadow: 6px 6px 0 var(--nb-shadow-color); }
+  100% { box-shadow: 4px 4px 0 var(--nb-shadow-color); }
+}
+
+@keyframes nb-icon-stamp {
+  0% { scale: 0.92; }
+  55% { scale: 1.08; }
+  100% { scale: 1; }
+}
+
+@keyframes nb-reveal-in {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes nb-slide-in {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes nb-media-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes nb-media-wipe {
+  from { transform: scaleX(1); opacity: 1; }
+  to { transform: scaleX(0); opacity: 0; }
+}
+
+@keyframes nb-ticker {
+  to { transform: translateX(-100%); }
+}
+
+html:not([data-motion="off"]) :is(.btn, .contact-submit, .nb-project__btn, .project-nav__btn, .hero__socials a, .contact-split .contact-socials a, .back-to-top):is(:hover, :focus-visible) {
+  box-shadow: 8px 8px 0 var(--nb-shadow-color);
+  animation: nb-shadow-snap 220ms steps(2, end);
+}
+html:not([data-motion="off"]) .project-dot:is(:hover, :focus-visible) {
+  box-shadow: 4px 4px 0 var(--nb-shadow-color);
+  animation: nb-dot-snap 180ms steps(2, end);
+}
+html:not([data-motion="off"]) :is(.btn, .contact-submit, .nb-project__btn, .project-nav__btn, .project-dot, .hero__socials a, .contact-split .contact-socials a, .back-to-top):active {
+  animation: none;
+  box-shadow: 0 0 0 var(--nb-shadow-color);
+}
+html:not([data-motion="off"]) :is(.hero__socials, .contact-socials, .footer__socials) a:is(:hover, :focus-visible) .ic {
+  animation: nb-icon-stamp 260ms steps(3, end);
+}
+
+html.js:not([data-motion="off"]) .nb-reveal:not(.is-visible) {
+  opacity: 0;
+  translate: 0 18px;
+}
+html.js:not([data-motion="off"]) .nb-reveal {
+  transition: opacity 320ms var(--m-ease, ease-out), translate 320ms var(--m-ease, ease-out);
+  transition-delay: var(--nb-reveal-delay, 0ms);
+}
+html.js:not([data-motion="off"]) .nb-reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.nb-project__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--nb-lime);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.nb-card--pink .nb-project__media::before { background: var(--nb-pink); }
+.nb-card--light-yellow .nb-project__media::before { background: var(--nb-light-yellow); }
+.nb-card--purple .nb-project__media::before { background: var(--nb-purple); }
+html:not([data-motion="off"]) .project-slide.is-animating .project-slide__body > * {
+  animation: nb-slide-in 420ms steps(3, end) both;
+  animation-delay: calc(var(--nb-slide-i, 0) * 55ms);
+}
+html:not([data-motion="off"]) .project-slide__body > :nth-child(1) { --nb-slide-i: 0; }
+html:not([data-motion="off"]) .project-slide__body > :nth-child(2) { --nb-slide-i: 1; }
+html:not([data-motion="off"]) .project-slide__body > :nth-child(3) { --nb-slide-i: 2; }
+html:not([data-motion="off"]) .project-slide__body > :nth-child(4) { --nb-slide-i: 3; }
+html:not([data-motion="off"]) .project-slide.is-animating .nb-project__media img {
+  animation: nb-media-reveal 520ms steps(4, end) both;
+}
+html:not([data-motion="off"]) .project-slide.is-animating .nb-project__media::before {
+  animation: nb-media-wipe 520ms steps(4, end) both;
+}
+
+.skills-strip__track { overflow: hidden; }
+.skills-ticker__group {
+  display: flex;
+  flex: 0 0 100%;
+  align-items: stretch;
+  min-width: 100%;
+  animation: nb-ticker 30s linear infinite;
+}
+.skills-ticker__group .skills-strip__item {
+  flex: 1 0 112px;
+  min-width: 112px;
+}
+.skills-ticker__group + .skills-ticker__group .skills-strip__item:first-child {
+  border-left: 1px solid var(--nb-border-color);
+}
+.skills-ticker__group[aria-hidden="true"] { pointer-events: none; }
+.skills-strip:is(:hover, :focus-within) .skills-ticker__group,
+.skills-ticker__group.is-nb-paused { animation-play-state: paused; }
+
+/* Scroll progress */
+.nb-scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  z-index: 200;
+  background: rgba(17, 17, 17, 0.08);
+  pointer-events: none;
+}
+.nb-scroll-progress__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(var(--nb-scroll, 0));
+  background: linear-gradient(90deg, var(--nb-lime), var(--nb-pink));
+  box-shadow: 0 0 0 1px var(--nb-black);
+}
+
+/* Floating stickers */
+.nb-stickers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+.nb-sticker {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  filter: drop-shadow(4px 4px 0 var(--nb-shadow-color));
+}
+.nb-sticker--star { top: 28px; right: 6%; width: 76px; height: 76px; animation: nb-float 4.8s ease-in-out infinite; }
+.nb-sticker--bolt { top: 52%; right: 2%; width: 60px; height: 60px; animation: nb-float 4.2s ease-in-out infinite 0.6s; }
+.nb-sticker--smiley { left: -24px; top: 50%; width: 68px; height: 68px; margin-top: -34px; z-index: 4; animation: nb-float 5.2s ease-in-out infinite 0.2s; }
+.nb-stickers--paper { z-index: 1; }
+.nb-stickers--paper .nb-sticker { width: 56px; height: 56px; opacity: 0.95; }
+.nb-sticker--warning { top: 50%; left: calc(100% + 30px); width: 56px; height: 56px; margin-top: -28px; rotate: -10deg; animation: nb-float 4.4s ease-in-out infinite 0.3s; }
+.nb-sticker--paper-star { top: 56%; right: 43px; bottom: auto; left: auto; width: 80px; height: 80px; rotate: 6deg; animation: nb-float 5.1s ease-in-out infinite 0.9s; }
+.contact-split__panel--left { position: relative; overflow: hidden; }
+.contact-split__inner { position: relative; z-index: 2; }
+.nb-stickers--contact { z-index: 1; }
+.nb-sticker--bubble { top: 32px; right: 40px; left: auto; width: 68px; height: 68px; animation: nb-float 5.4s ease-in-out infinite 0.8s; }
+.nb-sticker--collab { top: calc(50% + 28px); left: calc(50% - clamp(160px, 12vw, 172px) - 12px); width: 64px; height: 64px; animation: nb-float 5.8s ease-in-out infinite reverse; }
+.project-stickers { position: absolute; inset: 0; pointer-events: none; }
+.project-stickers--body { z-index: 1; }
+.project-slide__body > :not(.project-stickers--body) { position: relative; z-index: 2; }
+.project-stickers .nb-sticker { opacity: 0.95; }
+.project-stickers--portfolio .nb-sticker--p-burger { top: 118px; right: 70px; width: 60px; height: 60px; rotate: -8deg; animation: nb-float 4.6s ease-in-out infinite; }
+.project-stickers--portfolio .nb-sticker--p-star { bottom: 148px; right: 44px; width: 52px; height: 52px; rotate: 12deg; animation: nb-float 5.1s ease-in-out infinite 0.4s; }
+.project-stickers--manajemen-cafe .nb-sticker--p-coffee { top: 154px; right: 34px; width: 58px; height: 58px; rotate: 7deg; animation: nb-float 4.8s ease-in-out infinite 0.2s; }
+.project-stickers--manajemen-cafe .nb-sticker--p-bolt { bottom: 96px; right: 128px; width: 48px; height: 48px; rotate: -13deg; animation: nb-float 4.3s ease-in-out infinite 0.7s; }
+.project-stickers--spk-laptop .nb-sticker--p-pin { top: 132px; right: 112px; width: 54px; height: 54px; rotate: -10deg; animation: nb-float 5.2s ease-in-out infinite; }
+.project-stickers--spk-laptop .nb-sticker--p-sun { bottom: 138px; right: 52px; width: 62px; height: 62px; rotate: 8deg; animation: nb-float 5.6s ease-in-out infinite 0.5s; }
+.project-stickers--manajemen-keuangan .nb-sticker--p-coin { top: 118px; right: 56px; width: 56px; height: 56px; rotate: -6deg; animation: nb-float 4.9s ease-in-out infinite 0.3s; }
+.project-stickers--manajemen-keuangan .nb-sticker--p-chart { bottom: 110px; right: 116px; width: 52px; height: 52px; rotate: 9deg; animation: nb-float 5.4s ease-in-out infinite 0.9s; }
+.project-stickers--siakad .nb-sticker--p-cap { top: 126px; right: 48px; width: 58px; height: 58px; rotate: -8deg; animation: nb-float 4.7s ease-in-out infinite 0.1s; }
+.project-stickers--siakad .nb-sticker--p-book { bottom: 156px; right: 96px; width: 50px; height: 50px; rotate: 11deg; animation: nb-float 5.3s ease-in-out infinite 0.6s; }
+.project-stickers--portfolio .nb-sticker--p-spark { left: 222px; bottom: 20px; width: 44px; height: 44px; rotate: 14deg; animation: nb-float 4.4s ease-in-out infinite 0.5s; }
+.project-stickers--manajemen-cafe .nb-sticker--p-bean { left: 224px; bottom: 16px; width: 46px; height: 46px; rotate: -9deg; animation: nb-float 5.2s ease-in-out infinite 0.1s; }
+.project-stickers--spk-laptop .nb-sticker--p-camera { left: 220px; bottom: 22px; width: 44px; height: 44px; rotate: 7deg; animation: nb-float 4.9s ease-in-out infinite 0.8s; }
+.project-stickers--manajemen-keuangan .nb-sticker--p-wallet { left: 226px; bottom: 18px; width: 46px; height: 46px; rotate: -11deg; animation: nb-float 5.5s ease-in-out infinite 0.4s; }
+.project-stickers--siakad .nb-sticker--p-pencil { left: 218px; bottom: 20px; width: 44px; height: 44px; rotate: 10deg; animation: nb-float 4.6s ease-in-out infinite 0.9s; }
+@keyframes nb-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(4deg); }
+}
+
+/* Background grid drift */
+@keyframes nb-grid-drift {
+  from { background-position: 0 0; }
+  to { background-position: 28px 28px; }
+}
+html:not([data-motion="off"]) .hero__panel--left,
+html:not([data-motion="off"]) .contact-split__panel--left {
+  animation: nb-grid-drift 14s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="off"]) :is(.btn, .contact-submit, .nb-project__btn, .project-nav__btn, .project-dot, .hero__socials a, .contact-split .contact-socials a, .back-to-top, .hero__socials a .ic, .contact-socials a .ic, .footer__socials a .ic, .project-slide__body > *, .project-slide .nb-project__media img, .project-slide .nb-project__media::before, .skills-ticker__group, .nb-sticker, .hero__panel--left, .contact-split__panel--left) {
+    animation: none !important;
+  }
+  html.js:not([data-motion="off"]) .nb-reveal,
+  html.js:not([data-motion="off"]) .nb-reveal:not(.is-visible) {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+  }
+  .project-slide .nb-project__media::before { display: none; }
 }

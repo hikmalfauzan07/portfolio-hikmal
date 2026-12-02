@@ -10,6 +10,8 @@ export function initNavigation() {
   const backToTop = document.querySelector('[data-back-to-top]');
   const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let scheduled = false;
+  let pendingHref = null;
+  let pendingTimer = 0;
 
   function closeNav() {
     nav.classList.remove('is-open');
@@ -27,19 +29,50 @@ export function initNavigation() {
     window.scrollTo({ top, behavior: reduce() ? 'auto' : 'smooth' });
   }
 
-  function updateState() {
-    scheduled = false;
-    if (backToTop) backToTop.classList.toggle('is-visible', window.scrollY > 400);
-    let current = sections[0];
-    sections.forEach((section) => {
-      if (section.getBoundingClientRect().top <= window.innerHeight * 0.35) current = section;
-    });
+  function setActiveLink(activeLink) {
     navLinks.forEach((link) => {
-      const active = !!current && link.getAttribute('href') === `#${current.id}`;
+      const active = link === activeLink;
       link.classList.toggle('is-current', active);
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
+  }
+
+  function clearPendingActive() {
+    pendingHref = null;
+    window.clearTimeout(pendingTimer);
+    pendingTimer = 0;
+  }
+
+  function holdActive(link) {
+    pendingHref = link.getAttribute('href');
+    setActiveLink(link);
+    window.clearTimeout(pendingTimer);
+    pendingTimer = window.setTimeout(() => {
+      clearPendingActive();
+      updateState();
+    }, 2000);
+  }
+
+  function updateState() {
+    scheduled = false;
+    if (backToTop) backToTop.classList.toggle('is-visible', window.scrollY > 400);
+    if (pendingHref) {
+      const pendingLink = navLinks.find((link) => link.getAttribute('href') === pendingHref);
+      if (pendingLink) {
+        setActiveLink(pendingLink);
+        return;
+      }
+      clearPendingActive();
+    }
+    let current = sections[0];
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= window.innerHeight * 0.35) current = section;
+    });
+    const atPageEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 1;
+    if (atPageEnd) current = sections[sections.length - 1];
+    const activeLink = current ? navLinks.find((link) => link.getAttribute('href') === `#${current.id}`) : null;
+    setActiveLink(activeLink);
   }
 
   function onScroll() {
@@ -55,6 +88,8 @@ export function initNavigation() {
       if (!target) return;
       e.preventDefault();
       closeNav();
+      const navLink = navLinks.find((link) => link.getAttribute('href') === id);
+      if (navLink) holdActive(navLink);
       scrollToTarget(target);
     });
   });
@@ -64,6 +99,20 @@ export function initNavigation() {
       window.scrollTo({ top: 0, behavior: reduce() ? 'auto' : 'smooth' });
     });
   }
+
+  window.addEventListener('scrollend', () => {
+    if (!pendingHref) return;
+    clearPendingActive();
+    updateState();
+  }, { passive: true });
+
+  ['wheel', 'touchstart', 'keydown'].forEach((type) => {
+    window.addEventListener(type, () => {
+      if (!pendingHref) return;
+      clearPendingActive();
+      onScroll();
+    }, { passive: true });
+  });
 
   updateState();
   window.addEventListener('scroll', onScroll, { passive: true });
